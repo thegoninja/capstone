@@ -1,0 +1,29 @@
+# Ignore large files and directories
+lambda/lambda.zip
+
+# Ignore git files and directories
+.git/
+.gitignore
+
+# Ignore Terraform cache and provider files
+.terraform/
+.terraform.lock.hcl
+
+# Ignore IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore log files
+*.log
+
+# Ignore temporary files
+tmp/
+temp/
+*.tmp

@@ -1,0 +1,26 @@
+name: Terraform
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - run: terraform init
+        working-directory: terraform
+
+      - run: terraform plan
+        if: github.event_name == 'pull_request'
+        working-directory: terraform
+
+      - run: terraform apply -auto-approve
+        if: github.ref == 'refs/heads/main'
+        working-directory: terraform
